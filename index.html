@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع: روح التعايش والمسؤولية</title>
+    <!-- استدعاء خطوط جوجل العربية (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- استدعاء مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1a5f7a; 
+            --secondary-color: #229879; 
+            --accent-color: #f9c23c; 
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #2b2b2b;
+            --gold-bg: #fffbf0;
+            --gold-border: #f1c40f;
+            --silver-bg: #f8f9fa;
+            --silver-border: #bdc3c7;
+            --bronze-bg: #fdf6f2;
+            --bronze-border: #d35400;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .app-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), #2a8b8b);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .header h1 { margin: 0; font-size: 32px; font-weight: 800; }
+        .header p { margin: 10px 0 0; font-size: 18px; opacity: 0.9; }
+
+        .progress-container { background: #e0e0e0; height: 10px; width: 100%; }
+        .progress-bar { height: 100%; background: var(--accent-color); width: 0%; transition: width 0.4s ease-in-out; }
+
+        .content-area { padding: 40px; min-height: 500px; }
+        .step { display: none; animation: fadeIn 0.5s ease-in-out; }
+        .step.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 12px;
+            margin-bottom: 30px;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .highlight-box {
+            background: rgba(34, 152, 121, 0.08);
+            border-right: 5px solid var(--secondary-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        blockquote {
+            background: #fdfbf7;
+            border-right: 5px solid var(--accent-color);
+            margin: 25px 0;
+            padding: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 2.2;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        ul { list-style-type: none; padding: 0; }
+        ul li { position: relative; padding-right: 35px; margin-bottom: 15px; font-size: 17px; }
+        ul li::before {
+            content: "\f058"; 
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            top: 2px;
+            color: var(--secondary-color);
+            font-size: 20px;
+        }
+
+        /* تنسيق مصفوفة التقييم الاحترافية */
+        .rubric-container { margin-top: 30px; }
+        
+        .rubric-row {
+            margin-bottom: 40px;
+            background: #fff;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .rubric-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .total-score-badge {
+            background: var(--accent-color);
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .rubric-levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .level-card {
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 5px solid;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .level-card h4 { margin: 0 0 15px 0; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
+        .level-card p { margin: 0; font-size: 14.5px; line-height: 1.8; color: #444; flex-grow: 1; }
+        .score-range { font-weight: 800; font-size: 16px; padding: 4px 10px; border-radius: 6px; background: rgba(0,0,0,0.05); }
+
+        .gold { background: var(--gold-bg); border-color: var(--gold-border); }
+        .gold h4 { color: #b8860b; }
+        
+        .silver { background: var(--silver-bg); border-color: var(--silver-border); }
+        .silver h4 { color: #7f8c8d; }
+        
+        .bronze { background: var(--bronze-bg); border-color: var(--bronze-border); }
+        .bronze h4 { color: #a04000; }
+
+        /* أزرار التنقل */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px 40px;
+            background: var(--card-bg);
+            border-top: 1px solid #eee;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-next { background-color: var(--primary-color); color: white; }
+        .btn-next:hover { background-color: #124356; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(26, 95, 122, 0.4); }
+        .btn-prev { background-color: #e0e0e0; color: var(--text-main); }
+        .btn-prev:hover { background-color: #d0d0d0; }
+
+        @media (max-width: 850px) {
+            .rubric-levels { grid-template-columns: 1fr; }
+            .app-container { margin: 0; border-radius: 0; }
+            .content-area { padding: 25px 20px; }
+            .step-title { font-size: 22px; }
+            button { width: 48%; justify-content: center; padding: 12px 10px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <h1>روح التعايش والمسؤولية</h1>
+            <p>الصف السابع – التربية الإسلامية | الفصل الدراسي الثالث 2025-2026م</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="content-area">
+            
+            <!-- المقدمة -->
+            <div class="step active" id="step-0">
+                <h2 class="step-title"><i class="fa-solid fa-flag-checkered"></i> انطلاق المشروع</h2>
+                <div class="highlight-box">
+                    <strong>عزيزي الطالب:</strong> هذا المشروع مصمم لتعزيز مهاراتك في رصد المشكلات المجتمعية وابتكار حلول لها مستمدة من قيمنا الإسلامية وهويتنا الوطنية. اتبع الخطوات بدقة لضمان أفضل تقييم.
+                </div>
+                <p>اضغط على <strong>"التالي"</strong> للبدء بتنفيذ مراحل المشروع.</p>
+            </div>
+
+            <!-- المرحلة الأولى -->
+            <div class="step" id="step-1">
+                <h2 class="step-title"><i class="fa-solid fa-puzzle-piece"></i> المرحلة الأولى: اختيار المشكلة (اليوم الأول)</h2>
+                <div class="highlight-box">
+                    <strong>🎯 الهدف:</strong> أن يحدد الطالب مشكلة واقعية ويصفها بوضوح.
+                </div>
+                <h3>🎓 ماذا يفعل الطالب؟</h3>
+                <p>اختر مشكلة حقيقية قد تواجه بعض الطلاب في حياتهم اليومية وتحتاج إلى تفكير لحلّها، ويجب أن تكون مرتبطة بالتعايش مع الآخرين.</p>
+                <h3>💡 أمثلة مقترحة:</h3>
+                <ul>
+                    <li>عدم التعاون بين الطلاب داخل الصف.</li>
+                    <li>انتشار السخرية أو التنمر.</li>
+                    <li>الفوضى أثناء الحصص أو الاستراحة.</li>
+                    <li>عدم احترام آراء الآخرين.</li>
+                    <li>إزعاج الجيران أو أفراد الأسرة.</li>
+                    <li>نشر الشائعات بين الطلاب.</li>
+                </ul>
+            </div>
+
+            <!-- المرحلة الثانية -->
+            <div class="step" id="step-2">
+                <h2 class="step-title"><i class="fa-solid fa-magnifying-glass-chart"></i> المرحلة الثانية: فهم المشكلة بعمق (اليوم الثاني)</h2>
+                <div class="highlight-box">
+                    <strong>🎯 الهدف:</strong> فهم المشكلة بعمق قبل البدء بالبحث عن حلول.
+                </div>
+                <h3>🎓 ماذا يفعل الطالب؟</h3>
+                <ul>
+                    <li>يصف المشكلة بالتفصيل.</li>
+                    <li>يحدد أسبابها.</li>
+                    <li>يوضح آثارها (على نفسه وعلى الآخرين).</li>
+                </ul>
+                <h3>❓ يطرح أسئلة مثل:</h3>
+                <ul>
+                    <li>لماذا تحدث هذه المشكلة؟</li>
+                    <li>من يتأثر بها؟</li>
+                    <li>هل يمكن أن تتفاقم؟</li>
+                </ul>
+            </div>
+
+            <!-- المرحلة الثالثة -->
+            <div class="step" id="step-3">
+                <h2 class="step-title"><i class="fa-solid fa-lightbulb"></i> المرحلة الثالثة: البحث عن حلول (اليوم الثالث)</h2>
+                <div class="highlight-box">
+                    <strong>🎯 الهدف:</strong> أن يتمكن الطالب من البحث العلمي والعملي للوصول إلى حلول واقعية قابلة للتطبيق.
+                </div>
+                <h3>🛠️ خطوات العمل:</h3>
+                <ul>
+                    <li>التفكير في حلول شخصية.</li>
+                    <li><strong>استشارة:</strong> الأهل، المعلم، الزملاء.</li>
+                    <li>البحث في مصادر موثوقة (كتب – مواقع تعليمية).</li>
+                </ul>
+                <p style="color: #c0392b; font-weight: bold; font-size: 18px; margin: 20px 0;"><i class="fa-solid fa-thumbtack"></i> مهم جداً: توثيق مراحل العمل.</p>
+                <h3>💡 أمثلة حلول:</h3>
+                <ul>
+                    <li>وضع قوانين صفية.</li>
+                    <li>تنظيم وقت استخدام الهاتف.</li>
+                    <li>نشر ثقافة الاحترام.</li>
+                    <li>عمل حملات توعوية.</li>
+                </ul>
+            </div>
+
+            <!-- المرحلة الرابعة -->
+            <div class="step" id="step-4">
+                <h2 class="step-title"><i class="fa-solid fa-mosque"></i> المرحلة الرابعة: نظرة الإسلام والهوية الوطنية (اليوم الرابع)</h2>
+                <div class="highlight-box">
+                    <strong>🎯 الهدف:</strong> أن يتمكن الطالب من ربط الحياة اليومية بتعاليم الإسلام والهوية الوطنية بشكل عملي.
+                </div>
+                
+                <h3>📖 الربط الديني المبسط:</h3>
+                <blockquote>
+                    عَنِ النُّعْمَانِ بْنِ بَشِيرٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: (مَثَلُ الْقَائِمِ عَلَى حُدُودِ اللَّهِ وَالْوَاقِعِ فِيهَا، كَمَثَلِ قَوْمٍ اسْتَهَمُوا عَلَى سَفِينَةٍ، فَأَصَابَ بَعْضُهُمْ أَعْلَاهَا وَبَعْضُهُمْ أَسْفَلَهَا، فَكَانَ الَّذِينَ فِي أَسْفَلِهَا إِذَا اسْتَقَوْا مِنَ الْمَاءِ مَرُّوا عَلَى مَنْ فَوْقَهُمْ، فَقَالُوا: لَوْ أَنَّا خَرَقْنَا فِي نَصِيبِنَا خَرْقًا وَلَمْ نُؤْذِ مَنْ فَوْقَنَا. فَإِنْ يَتْرُكُوهُمْ وَمَا أَرَادُوا هَلَكُوا جَمِيعًا، وَإِنْ أَخَذُوا عَلَى أَيْدِيهِمْ نَجَوْا، وَنَجَوْا جَمِيعًا).
+                </blockquote>
+                <p>يُبَيِّنُ الحَدِيثُ أَهَمّيَّةَ التَّعَايُشِ فِي المِجْتَمَعِ، وَأَنَّ حُرّيَّةَ الإِنْسَانِ لَيْسَتْ مُطْلَقَةً، بَلْ يَجِبُ أَنْ تُرَاعِيَ مَصْلَحَةَ الآخَرِينَ وَتَمْنَعَ الضَّرَرَ عَنْهُمْ. فَقَدْ يَكُونُ التَّصَرُّفُ صَحِيحًا فِي أَصْلِهِ، لَكِنَّهُ يُصْبِحُ خَاطِئًا إِذَا أَدَّى إِلَى الأَذَى، لِذَلِكَ قَالَ النَّبِيُّ ﷺ: <strong>(لَا ضَرَرَ وَلَا ضِرَارَ)</strong>. وَيُؤَكِّدُ أَيْضًا عَلَى ضَرُورَةِ نُصْحِ الْمُخْطِئِينَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الحَسَنَةِ، وَإِذَا لَمْ يَسْتَجِيبُوا، يُلْجَأُ إِلَى الجِهَاتِ المُخْتَصَّةِ لِحِفْظِ سَلَامَةِ المِجْتَمَعِ.</p>
+
+                <h3>🇦🇪 الربط بالهوية الوطنية:</h3>
+                <blockquote>
+                    قَالَ الشَّيْخُ زَايِدُ بْنُ سُلْطَانَ آل نَهْيَانَ مُؤَسِّسُ دَوْلَةِ الْإِمَارَاتِ - رَحِمَهُ اللَّهُ: (إِذَا كُنَّا فِي هَذِهِ الدَّوْلَةِ نَسْتَقِلُّ سَفِينَةً وَاحِدَةً هِيَ سَفِينَةُ الِاتِّحَادِ، فَعَلَيْنَا أَنْ نَعْمَلَ عَلَى تَحْقِيقِ سَلَامَتِهَا حَتَّى تَسْتَمِرَّ مَسِيرَتُهَا وَتَصِلَ إِلَى بَرِّ الْأَمَانِ، وَلَا يَجُوزُ أَنْ نَسْمَحَ بِأَيِّ تَهَاوُنٍ يُعَوِّقُ هَذِهِ الْمَسِيرَةَ، لِأَنَّ نَجَاةَ هَذِهِ السَّفِينَةِ نَجَاةٌ لَنَا، وَإِذَا فَرَضْنَا أَنَّ هُنَاكَ مَنْ يُحَاوِلُونَ إِتْلَافَ هَذِهِ السَّفِينَةِ، فَهَلْ نَسْكُتُ عَلَى ذَلِكَ؟ أَبَدًا، بِالطَّبْعِ، لِأَنَّهَا إِذَا غَرِقَتْ لَا أَحَدَ يَضْمَنُ السَّلَامَ لَنَا).
+                </blockquote>
+
+                <h3>🤝 قيم التعايش:</h3>
+                <ul>
+                    <li>التسامح</li>
+                    <li>الاحترام</li>
+                    <li>التعاون</li>
+                    <li>الحوار بالحكمة</li>
+                </ul>
+                <p><strong>🧠 تطبيق:</strong> يربط الطالب المشكلة بالقيم الإسلامية: كيف يوجّهنا الإسلام لحلها؟</p>
+            </div>
+
+            <!-- المرحلة الخامسة -->
+            <div class="step" id="step-5">
+                <h2 class="step-title"><i class="fa-solid fa-palette"></i> المرحلة الخامسة: منتج المشروع (اليوم الخامس)</h2>
+                <div class="highlight-box">
+                    <strong>🎯 الهدف:</strong> أن يتمكن الطالب من عرض ما تعلمه بطريقة إبداعية.
+                </div>
+                <h3>✨ اختر أحد هذه الأشكال الإبداعية لتقديم مشروعك:</h3>
+                <ul>
+                    <li>🎥 فيديو توعوي قصير.</li>
+                    <li>📊 عرض تقديمي (PowerPoint / Canva).</li>
+                    <li>🎭 مشهد تمثيلي (تمثيل المشكلة ووصف الحل).</li>
+                </ul>
+            </div>
+
+            <!-- مصفوفة التقييم الكاملة -->
+            <div class="step" id="step-6">
+                <h2 class="step-title"><i class="fa-solid fa-scale-balanced"></i> مصفوفة التقييم الشاملة (Rubric)</h2>
+                <p>عزيزي الطالب، راجع هذه المعايير بدقة أثناء عملك لضمان تحقيق <strong>المستوى الذهبي</strong> في كل مرحلة:</p>
+                
+                <div class="rubric-container">
+                    
+                    <!-- معيار 1 -->
+                    <div class="rubric-row">
+                        <div class="rubric-header">
+                            <span>1. تحديد المشكلة</span>
+                            <span class="total-score-badge">الدرجة القصوى: 6</span>
+                        </div>
+                        <div class="rubric-levels">
+                            <div class="level-card gold">
+                                <h4>المستوى الذهبي <span class="score-range">5 - 6</span></h4>
+                                <p>يعرض الطالب مشكلة واقعية محددة بدقة من حيث الزمان والمكان والسياق، ويشرح تفاصيلها بوضوح مع بيان أثرها عليه وعلى الآخرين، ويربطها بشكل مباشر بقيم التعايش مثل التعاون واحترام الآخرين، ويظهر وعياً متقدماً بأهمية معالجتها وانعكاسها على المجتمع.</p>
+                            </div>
+                            <div class="level-card silver">
+                                <h4>المستوى الفضي <span class="score-range">3 - 4</span></h4>
+                                <p>يحدد الطالب مشكلة واضحة من حياته اليومية، ويبين مكان حدوثها، ويقدم وصفاً مناسباً لها مع توضيح جزئي لتأثيرها عليه أو على الآخرين، ويظهر فهماً مقبولاً لأهميتها ضمن سياق التعايش.</p>
+                            </div>
+                            <div class="level-card bronze">
+                                <h4>المستوى البرونزي <span class="score-range">1 - 2</span></h4>
+                                <p>يعرض الطالب مشكلة عامة بصياغة مبسطة، ويشير إليها بشكل أولي دون تحديد دقيق مكاناً أو زماناً، مع حضور محدود لارتباطها بتجربته الشخصية، ويظهر فهماً مبدئياً لطبيعتها دون التوسع في توضيح أهميتها أو علاقتها بالتعايش.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- معيار 2 -->
+                    <div class="rubric-row">
+                        <div class="rubric-header">
+                            <span>2. فهم المشكلة وتحليلها</span>
+                            <span class="total-score-badge">الدرجة القصوى: 6</span>
+                        </div>
+                        <div class="rubric-levels">
+                            <div class="level-card gold">
+                                <h4>المستوى الذهبي <span class="score-range">5 - 6</span></h4>
+                                <p>يقدم الطالب تحليلاً متكاملاً للمشكلة يشمل أسبابها المباشرة وغير المباشرة، ويبين آثارها على الفرد والآخرين والمجتمع، ويربط بين الأسباب والنتائج بطريقة منطقية، ويطرح أسئلة تحليلية عميقة تعكس تفكيراً نقدياً وقدرة على الاستكشاف.</p>
+                            </div>
+                            <div class="level-card silver">
+                                <h4>المستوى الفضي <span class="score-range">3 - 4</span></h4>
+                                <p>يشرح الطالب المشكلة بشكل أوضح، ويذكر بعض أسبابها ونتائجها، مع محاولة ربط السبب بالنتيجة، ويطرح عدداً من الأسئلة التي تساعد على فهمها بصورة أفضل، مما يعكس مستوى جيداً من التحليل.</p>
+                            </div>
+                            <div class="level-card bronze">
+                                <h4>المستوى البرونزي <span class="score-range">1 - 2</span></h4>
+                                <p>يقدم الطالب وصفاً عاماً للمشكلة بأسلوب مباشر، مع إشارات بسيطة إلى بعض جوانبها، ويظهر إدراكاً أولياً لها دون التوسع في تحليل الأسباب أو النتائج، مع حضور محدود للأسئلة التوضيحية.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- معيار 3 -->
+                    <div class="rubric-row">
+                        <div class="rubric-header">
+                            <span>3. البحث عن الحلول</span>
+                            <span class="total-score-badge">الدرجة القصوى: 8</span>
+                        </div>
+                        <div class="rubric-levels">
+                            <div class="level-card gold">
+                                <h4>المستوى الذهبي <span class="score-range">7 - 8</span></h4>
+                                <p>يقدم الطالب مجموعة متنوعة من الحلول تشمل جوانب فردية وجماعية وتوعوية، ويستند إلى استشارات متعددة ومصادر موثوقة، ويشرح خطوات تنفيذ الحلول بشكل عملي، ويقارن بينها لاختيار الأنسب مع تبرير واضح، ويوثق جميع مراحل عمله بدقة وتنظيم.</p>
+                            </div>
+                            <div class="level-card silver">
+                                <h4>المستوى الفضي <span class="score-range">4 - 6</span></h4>
+                                <p>يقترح الطالب أكثر من حل، ويستعين برأي شخص واحد على الأقل، ويعرض كيفية تطبيق الحلول بشكل مقبول، مع وجود توثيق بسيط يشير إلى بعض مصادر المعلومات أو الاستشارات.</p>
+                            </div>
+                            <div class="level-card bronze">
+                                <h4>المستوى البرونزي <span class="score-range">2 - 3</span></h4>
+                                <p>يقترح الطالب حلاً بسيطاً بصياغة مباشرة، مع توضيح أولي لفكرته، ويعرضه بشكل عام دون توسع في خطوات التنفيذ أو الاستناد إلى مصادر متنوعة، ويظهر توثيقاً محدوداً للعمل.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- معيار 4 -->
+                    <div class="rubric-row">
+                        <div class="rubric-header">
+                            <span>4. الربط بالقيم الإسلامية والوطنية</span>
+                            <span class="total-score-badge">الدرجة القصوى: 8</span>
+                        </div>
+                        <div class="rubric-levels">
+                            <div class="level-card gold">
+                                <h4>المستوى الذهبي <span class="score-range">7 - 8</span></h4>
+                                <p>يربط الطالب المشكلة ربطاً مباشراً بالنصوص الشرعية من القرآن الكريم أو السنة النبوية، وأقوال الشيوخ حكّام دولة الإمارات العربية المتحدة، ويشرح معانيها بأسلوب مبسط ودقيق، ويوضح كيف توجه تعاليم الإسلام إلى حل المشكلة عملياً، مع إبراز انعكاس ذلك على الهوية الوطنية الإماراتية من خلال قيم التعايش، والمسؤولية المجتمعية، واحترام القوانين، والمساهمة في استقرار المجتمع.</p>
+                            </div>
+                            <div class="level-card silver">
+                                <h4>المستوى الفضي <span class="score-range">4 - 6</span></h4>
+                                <p>يستشهد الطالب بحديث شريف أو قيمة إسلامية مناسبة، ويربطها بالمشكلة بشكل واضح إلى حدٍّ ما، مع تقديم شرح مبسط لمعناها، وإبراز دورها في تعزيز قيم المجتمع الإماراتي مثل التسامح، واحترام القوانين، والتعاون بين أفراد المجتمع.</p>
+                            </div>
+                            <div class="level-card bronze">
+                                <h4>المستوى البرونزي <span class="score-range">2 - 3</span></h4>
+                                <p>يذكر الطالب قيمة إسلامية وعادة من السنع الإماراتي مرتبطة بسلوك إيجابي، ويشير إليها ضمن سياق المشكلة بصورة أولية، مع إبراز بسيط لأهمية احترام الآخرين أو الالتزام بالنظام، بما يعكس فهماً مبدئياً لتعزيز الهوية الوطنية الإماراتية القائمة على التعايش والتسامح.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- معيار 5 -->
+                    <div class="rubric-row">
+                        <div class="rubric-header">
+                            <span>5. إنتاج المشروع وعرض العمل</span>
+                            <span class="total-score-badge">الدرجة القصوى: 12</span>
+                        </div>
+                        <div class="rubric-levels">
+                            <div class="level-card gold">
+                                <h4>المستوى الذهبي <span class="score-range">10 - 12</span></h4>
+                                <p>يقدم الطالب منتجاً إبداعياً متكاملاً يعرض جميع مراحل المشروع بصورة منظمة وجذابة، ويستخدم وسائل متنوعة تعزز الفهم، ويعكس عمق استيعابه للمشكلة والحلول والقيم الإسلامية، ويترك أثراً إيجابياً واضحاً لدى المتلقي.</p>
+                            </div>
+                            <div class="level-card silver">
+                                <h4>المستوى الفضي <span class="score-range">6 - 9</span></h4>
+                                <p>يقدم الطالب منتجاً منظماً يعرض الأفكار الأساسية بوضوح، ويستخدم عناصر بصرية أو أساليب عرض مناسبة تساعد في توصيل الفكرة بشكل جيد.</p>
+                            </div>
+                            <div class="level-card bronze">
+                                <h4>المستوى البرونزي <span class="score-range">3 - 5</span></h4>
+                                <p>يقدم الطالب منتجاً بسيطاً يعرض الفكرة الأساسية بشكل مباشر، مع تنظيم أولي للمحتوى، ويظهر فيه جهد مناسب مع وضوح عام في عرض الفكرة.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px; padding: 20px; background: var(--gold-bg); border-radius: 10px; border: 2px dashed var(--gold-border);">
+                    <h3 style="color: #b8860b; margin: 0;">🎉 إجمالي الدرجات: 40 درجة .. بالتوفيق في إنجاز مشروعك!</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- أزرار التحكم -->
+        <div class="navigation">
+            <button class="btn-prev" id="btnPrev" onclick="changeStep(-1)" style="display: none;">
+                <i class="fa-solid fa-arrow-right"></i> السابق
+            </button>
+            <button class="btn-next" id="btnNext" onclick="changeStep(1)">
+                التالي <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 6; 
+
+        function updateUI() {
+            for (let i = 0; i <= totalSteps; i++) {
+                document.getElementById(`step-${i}`).classList.remove('active');
+            }
+            
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+
+            btnPrev.style.display = currentStep === 0 ? 'none' : 'flex';
+            btnNext.style.display = currentStep === totalSteps ? 'none' : 'flex';
+            
+            window.scrollTo({ top: document.querySelector('.app-container').offsetTop - 20, behavior: 'smooth' });
+        }
+
+        function changeStep(direction) {
+            currentStep += direction;
+            if (currentStep < 0) currentStep = 0;
+            if (currentStep > totalSteps) currentStep = totalSteps;
+            updateUI();
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>
